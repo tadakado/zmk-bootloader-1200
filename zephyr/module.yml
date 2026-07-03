@@ -1,0 +1,4 @@
+name: zmk-bootloader-1200
+build:
+  cmake: .
+  kconfig: Kconfig

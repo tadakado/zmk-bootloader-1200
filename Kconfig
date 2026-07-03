@@ -1,0 +1,15 @@
+config ZMK_BOOTLOADER_1200
+    bool "Reboot into the UF2 bootloader on a 1200bps USB CDC touch"
+    default y
+    depends on RETENTION_BOOT_MODE && USB_CDC_ACM
+    depends on $(dt_chosen_enabled,zmk_bootloader_1200_uart) || \
+               $(dt_nodelabel_enabled,board_cdc_acm_uart)
+    select UART_LINE_CTRL
+    help
+      Watches a USB CDC ACM: either the node chosen with
+      "zmk,bootloader-1200-uart", or (as a zero-config fallback) the board's
+      "board_cdc_acm_uart" nodelabel. When the host opens that port at 1200 baud
+      and then closes it, reboot into the Adafruit UF2 bootloader -- the same
+      software path as the &bootloader key -- so flashing can be automated from
+      the host (e.g. `stty -f /dev/cu... 1200`). Automatically unavailable on
+      boards that provide neither.

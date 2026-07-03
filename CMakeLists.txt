@@ -1,0 +1,2 @@
+zephyr_library()
+zephyr_library_sources_ifdef(CONFIG_ZMK_BOOTLOADER_1200 src/bootloader_1200.c)
